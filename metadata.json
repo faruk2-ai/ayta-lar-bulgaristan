@@ -1,0 +1,10 @@
+{
+  "name": "Depo, Stok ve Envanter Yönetimi",
+  "description": "Çoklu depo, makina parça ilişkisi, bakım takibi, QR kod, raporlama ve çevrimdışı yedekleme özellikli profesyonel envanter yönetim sistemi.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

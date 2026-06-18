@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <script>
+      // High-speed lightweight OAuth implicit callback handler
+      if (window.location.pathname === '/auth/callback' || window.location.pathname === '/auth/callback/') {
+        const hash = window.location.hash || window.location.search;
+        const cleanHash = hash.startsWith('#') ? hash.substring(1) : (hash.startsWith('?') ? hash.substring(1) : hash);
+        const params = new URLSearchParams(cleanHash);
+        const token = params.get('access_token');
+        const expiresIn = params.get('expires_in');
+        
+        if (token) {
+          if (window.opener) {
+            window.opener.postMessage({ type: 'GOOGLE_OAUTH_SUCCESS', token, expiresIn }, '*');
+            setTimeout(() => window.close(), 100);
+          } else {
+            localStorage.setItem('temp_gdrive_token', token);
+            document.write('<div style="padding: 40px; font-family: system-ui, sans-serif; text-align: center; color: #1e293b; background: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;"><h2 style="color: #2563eb; font-weight: 800;">Bağlantı Başarılı!</h2><p style="margin-top: 10px; font-size: 14px;">Google Drive entegrasyonu doğrulandı. Bu pencereyi güvenle kapatıp sisteme geri dönebilirsiniz.</p></div>');
+          }
+        } else {
+          const error = params.get('error') || 'unknown';
+          if (window.opener) {
+            window.opener.postMessage({ type: 'GOOGLE_OAUTH_FAILURE', error }, '*');
+            setTimeout(() => window.close(), 100);
+          }
+        }
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
